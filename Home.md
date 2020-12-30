@@ -8,20 +8,20 @@ In order to keep you from getting distracted from working on puzzles this framew
 
 * **Generate the skeleton of a solution** for CodinGame puzzles from a puzzle name
 * **Code generation** to help write **input parsing and logging code**
-* A tool to parse the logs to **generate input for offiline/local debugging**
+* A tool to parse the logs to **generate input for offline/local debugging**
 
 ## Easier Management
 To keep things tidy and help you reuse code between different puzzles **CGF** brings:
 
 * **Visual Studio project/solution generation** to gather all CodinGame puzzles into one solution, having **one project per puzzle** and a project for common code
-* **Write code in multiple files** while still being able to merge all the code into one file for submission to CodinGame, providing the leeway to organize code more cleanly and reuse code more easily
+* The ability to **write code in multiple files** while still being able to merge all the code into one file for submission to CodinGame, providing the leeway to organize code more cleanly and reuse code more easily
 
 ## Helpers
 
 **CGF** also comes with a few batch files to help with the following:
 
 * Create puzzle solution skeletons
-* Generate the projects and solution
+* Generate the Visual Studio projects and solutions
 * Run the code generator
 * Compile the code for submission to CodinGame
 * Run the log parser
