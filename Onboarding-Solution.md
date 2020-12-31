@@ -15,7 +15,7 @@ The **enemy names** can be interpreted as **strings** and the **enemy distances*
 # Input Processing
 Follow the puzzle solving steps up to [Step 4 of Solving Your First Puzzle](Solving-Your-First-Puzzle#setup-per-puzzle). This will assume that you used Onboarding as your puzzle name.
 
-Open OnboardingInputData.cs. You'll notice that two classes have already been created for you: 
+Open ```OnboardingInputData.cs```. You'll notice that two classes have already been created for you: 
 
 ```c#
 
@@ -34,9 +34,9 @@ public class OnboardingFrameInputData
 }
 
 ```
-Since this puzzle doesn't contain any global data we can just delete OnboadingGlobalInputData.
+Since this puzzle doesn't contain any global data we can just delete ```OnboadingGlobalInputData```.
 
-As mentioned above, we need to process a sequence of a string, integer, string, integer, all on the same line. The OnboardingFrameInputData could look like the following:
+As mentioned above, we need to process a sequence of a string, integer, string, integer, all on the same line. ```OnboardingFrameInputData``` could look like the following:
 
 ```c#
 [FrameData]
@@ -132,7 +132,7 @@ Starting from the top, there are a few things to note:
 //CODING_EXLUDESYSTEMHEADERS#include <iostream>
 #endif
 ```
-* This is then followed by the standard includes from the framework and the main function which makes use of the Game object provided by the framework. The Game object can load inputs from a local file when iterating locally and will feed the input for the global data and data every frame.
+* This is then followed by the standard includes from the framework and the main function which makes use of the ```Game``` object provided by the framework. The ```Game``` object can load inputs from a local file when iterating locally and will feed the input for the global data and data every frame.
 
 If we focus back on the solution for Onboarding, we determined above that we don't need to process any global data. As such, we remove the part that processes the global data from the main and it could look like the following:
 
