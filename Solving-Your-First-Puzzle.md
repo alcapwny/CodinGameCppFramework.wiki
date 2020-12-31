@@ -26,6 +26,6 @@
 1. Run ```tools\generate_CodeForCodingame.bat```.
 1. Find the preprocessed file in ```temp\intermediate\PUZZLE_NAME_win32_retail\PUZZLE_NAME.i``` and copy its contents to the CodinGame IDE.
 1. Submit your code to CodinGame.
-1. If some test cases fail copy paste the contents of the output window into the ```data\PUZZLE_NAMELog.txt``` file and run the ```data\PUZZLE_NAMELogParser.bat```. This will generate the PUZZLE_NAME.txt file which will be read when running your solution local.
+1. If some test cases fail copy paste the contents of the output window into the ```data\PUZZLE_NAMELog.txt``` file and run the ```data\PUZZLE_NAMELogParser.bat```. This will generate the ```PUZZLE_NAME.txt``` file which will be read when running your solution local.
     1. **Note:** If there is too much output per frame it will be truncated. As far as I know there is no workaround for this except reducing the amount of logs generated when possible, or trying to debug the code using other test cases.
 1. Iterate on your solution until all test cases pass, repeating steps 6-11 as often as necessary.
