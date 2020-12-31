@@ -11,15 +11,15 @@ This is intended to go in a bit more detail into the different elements that mak
 - [Solution Configuration](#solution-configuration)
 - [Batch Files](#batch-files)
   * [bootstrap.bat](#bootstrapbat)
-  * [cleanup_generated.bat](#cleanup-generatedbat)
-  * [generate_Code.bat](#generate-codebat)
-  * [generate_FilesForCodingame.bat](#generate-filesforcodingamebat)
-  * [generate_ProjectsAndCode.bat](#generate-projectsandcodebat)
-  * [generate_Puzzle.bat](#generate-puzzlebat)
+  * [cleanup_generated.bat](#cleanup_generatedbat)
+  * [generate_Code.bat](#generate_codebat)
+  * [generate_FilesForCodingame.bat](#generate_filesforcodingamebat)
+  * [generate_ProjectsAndCode.bat](#generate_projectsandcodebat)
+  * [generate_Puzzle.bat](#generate_puzzlebat)
 - [Private Batch Files](#private-batch-files)
-  * [_generate_Projects.bat](#-generate-projectsbat)
-  * [_generate_ProjectsForCodeGen.bat](#-generate-projectsforcodegenbat)
-  * [_generate_PuzzleLogFiles.bat](#-generate-puzzlelogfilesbat)
+  * [_generate_Projects.bat](#-generate_projectsbat)
+  * [_generate_ProjectsForCodeGen.bat](#-generate_projectsforcodegenbat)
+  * [_generate_PuzzleLogFiles.bat](#-generate_puzzlelogfilesbat)
 - [Summary of Particularities of Working With This Framework](#summary-of-particularities-of-working-with-this-framework)
 
 # Framework Overview
@@ -70,7 +70,7 @@ A *generated* folder within each project folder is where all the generated code 
 
 Shortcuts:
 
-* [generate_ProjectsAndCode.bat](#generate-projectsandcodebat)
+* [generate_ProjectsAndCode.bat](#generate_projectsandcodebat)
 
 Note:
 
@@ -94,7 +94,7 @@ The template .cpp file includes some pragmas to enable some optimizations when c
 
 Shortcuts:
 
-* [generate_Puzzle.bat](#generate-puzzlebat)
+* [generate_Puzzle.bat](#generate_puzzlebat)
 
 # Code Generation
 Every puzzle has inputs that need to be parsed and fed to the puzzle solution logic. This kind of code needs to be rewritten for each puzzle and can be a bit repetitive to write. As such, **CGF** provides a solution through code generation to ease the process of writing the serialization code.
@@ -116,8 +116,8 @@ The framework will take the .cs file and parse it using [Roslyn](https://docs.mi
 
 Shortcuts:
 
-* [generate_Code.bat](#generate-codebat)
-* [generate_ProjectsAndCode.bat](#generate-projectsandcodebat)
+* [generate_Code.bat](#generate_codebat)
+* [generate_ProjectsAndCode.bat](#generate_projectsandcodebat)
 
 # Using the Preprocessor to Generate a File for CodinGame Submission
 ***CGF*** uses the C/C++ preprocessor to allow you to work in many files and combine everything into one file for submission to CodinGame. The preprocessor is the first step in the compilation process that deals with all the preprocessor directives such as #include, #define, #if defined, etc. #if defined statements allows you to conditionally select different parts of the code to compile based on the stated conditions. #define macros will be replaced by the resolved macro. #include will be replaced by the contents of the included file.
@@ -136,7 +136,7 @@ CODING_EXLUDESYSTEMHEADERS#include <iostream>
 
 Shortcuts:
 
-* [generate_FilesForCodingame.bat](#generate-filesforcodingamebat)
+* [generate_FilesForCodingame.bat](#generate_filesforcodingamebat)
     * **Note:** This will generate a link error for each .cpp file as the build process still expects an .obj file to be generated for each .cpp. The resulting .i file can still be used if it compiles correctly!
 
 # Solution Configuration
@@ -148,7 +148,7 @@ The solution has three configurations:
 * Release
     * Used for working locally and you want more performance.
 * PreprocessToFile
-    * Used for generating files to submit to CodinGame. Files are generated with the following path: temp\intermediate[INSERT_PROJECT_NAME]_win32_retail[INSERT_PROJECT_NAME].i. You can also use [generate_FilesForCodingame.bat](#generate-filesforcodingamebat) to compile the PreprocessToFile configuration.
+    * Used for generating files to submit to CodinGame. Files are generated with the following path: temp\intermediate[INSERT_PROJECT_NAME]_win32_retail[INSERT_PROJECT_NAME].i. You can also use [generate_FilesForCodingame.bat](#generate_filesforcodingamebat) to compile the PreprocessToFile configuration.
 
 # Batch Files
 These utilities are found under the ```tools\``` folder.
@@ -168,14 +168,14 @@ Builds the merged code files to be submitted to CodinGame. These files are gener
 ## generate_ProjectsAndCode.bat
 Runs the following batch files in order:
 
-1. [_generate_ProjectsForCodeGen.bat](#-generate-projectsforcodegenbat)
-1. [generate_Code.bat](#generate-codebat)
-1. [_generate_Projects.bat](#-generate-projectsbat)
+1. [_generate_ProjectsForCodeGen.bat](#-generate_projectsforcodegenbat)
+1. [generate_Code.bat](#generate_codebat)
+1. [_generate_Projects.bat](#-generate_projectsbat)
 
 This generates projects twice. The first time only the C# projects are generated for use by the code generation. Once the code generation has run and has potentially generated new files we run the project generation a second time but this time generating both cpp and C# projects.
 
 ## generate_Puzzle.bat
-Generates the skeleton of a solution for a specific puzzle using the templates provided. It then runs [_generate_PuzzleLogFiles.bat](#-generate-puzzlelogfiles).
+Generates the skeleton of a solution for a specific puzzle using the templates provided. It then runs [_generate_PuzzleLogFiles.bat](#-generate_puzzlelogfiles).
 
 # Private Batch Files
 These are not meant to be called manually and are instead used by other batch files.
