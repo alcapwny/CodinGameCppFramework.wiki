@@ -16,8 +16,7 @@ arraySize is an unsigned integer that represents the size of the array.
 
 ## Example
 
-```
-#!csharp
+```c#
 [FrameData]
 public class DescentFrameInputData
 {
