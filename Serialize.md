@@ -20,8 +20,7 @@ CallbackFullLine | Used when custom serialization code is needed for the type AN
 
 ## Example
 
-```
-#!csharp
+```c#
 [Serialize(SerializeFlags.CallbackFullLine)]
 public class LineString
 {
