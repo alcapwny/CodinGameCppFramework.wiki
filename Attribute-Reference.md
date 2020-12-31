@@ -1,0 +1,12 @@
+# Attribute Reference
+
+List of attributes supported by CGF.
+
+Attribute | Applies To | Description
+-|-|-
+[[Serialize]]         | Classes, Structs, Enums | By default code generation will apply to all discovered types. The Serialize attribute allows for additional serialization behavior.
+[[GlobalData]]        | Classes, Structs        | Tags the type as a type that processes global puzzle data.
+[[FrameData]]         | Classes, Structs        | Tags the type as a type that processes frame puzzle data, or data that is fed every turn.
+[[VariableSizeArray]] | Fields                  | Tags the member as an array whose size depends on another member.
+[[FixedSizeArray]]    | Fields                  | Tags the member as an array of a fixed size.
+[[GroupWithNext]]     | Fields                  | Changes the serialization processing so that this member is kept on the same line as the next member.
