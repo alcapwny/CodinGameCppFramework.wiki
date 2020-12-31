@@ -72,6 +72,10 @@ Shortcuts:
 
 * [generate_ProjectsAndCode.bat](#generate-projectsandcodebat)
 
+Note:
+
+If updating Sharpmake make sure to compile it and commit the generated binaries in ```dependencies\bin\Sharpmake\```.
+
 # CodingFramework
 CodingFramework is the project where all the code that is common between different puzzles should reside. It comes with a small utilities to help writing puzzle solutions.
 
