@@ -168,14 +168,14 @@ Builds the merged code files to be submitted to CodinGame. These files are gener
 ## generate_ProjectsAndCode.bat
 Runs the following batch files in order:
 
-1. [_generate_ProjectsForCodeGen.bat](#-generate_projectsforcodegenbat)
+1. [_generate_ProjectsForCodeGen.bat](#_generate_projectsforcodegenbat)
 1. [generate_Code.bat](#generate_codebat)
-1. [_generate_Projects.bat](#-generate_projectsbat)
+1. [_generate_Projects.bat](#_generate_projectsbat)
 
 This generates projects twice. The first time only the C# projects are generated for use by the code generation. Once the code generation has run and has potentially generated new files we run the project generation a second time but this time generating both cpp and C# projects.
 
 ## generate_Puzzle.bat
-Generates the skeleton of a solution for a specific puzzle using the templates provided. It then runs [_generate_PuzzleLogFiles.bat](#-generate_puzzlelogfiles).
+Generates the skeleton of a solution for a specific puzzle using the templates provided. It then runs [_generate_PuzzleLogFiles.bat](#_generate_puzzlelogfiles).
 
 # Private Batch Files
 These are not meant to be called manually and are instead used by other batch files.
