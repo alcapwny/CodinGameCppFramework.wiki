@@ -19,7 +19,7 @@
 1. Run ```tools\generate_PuzzleFromTemplate.bat``` PUZZLE_NAME
 1. Run ```tools\generate_ProjectsAndCode.bat```. This will generate a Visual Studio solution in ```build\generated\codingame.sln``` as well as run the code generator.
 1. Open the solution, set the startup project to PUZZLE_NAME
-1. Open the PUZZLE_NAMEInputData.cs file and add members that need to be serialized with the appropriate attributes
+1. Open the ```PUZZLE_NAMEInputData.cs``` file and add members that need to be serialized with the appropriate attributes
 1. Run ```tools\generate_Code.bat```. This will run the code generator. While you can run ```tools\generate_ProjectsAndCode.bat``` it is only necessary when new files are added. If no new files are added ```tools\generate_Code.bat``` will be a bit faster.
 1. Write the solution to the PUZZLE_NAME puzzle starting from skeleton in PUZZLE_NAME.cpp.
 1. Compile to make sure everything is fine.
