@@ -76,15 +76,15 @@ Shortcuts:
 CodingFramework is the project where all the code that is common between different puzzles should reside. It comes with a small utilities to help writing puzzle solutions.
 
 * There is a concept of running the puzzle locally and running it on CodinGame.
-   * CODING_LOCALDEBUGGING is defined when working locally. This allows us to change some behaviors like where input is obtained from when running locally vs on CodinGame, or to enable some optimizations options when being compiled on CodinGame.
+   * ```CODING_LOCALDEBUGGING``` is defined when working locally. This allows us to change some behaviors like where input is obtained from when running locally vs on CodinGame, or to enable some optimizations options when being compiled on CodinGame.
 * The input provider is wrapped so that when debugging locally it gets inputs from a file and when running on CodinGame it gets input from ```std::cin```.
 * A logging utility exists to log the inputs obtained on CodinGame so that they can be parsed by the log parser to generate inputs when debugging locally.
 * There is a define to assert that a condition is true and force a crash otherwise, ```CODING_ASSERT```, to be used when asserting that situations cannot occur.
-* Standard library headers must be treated differently and CODING_EXLUDESYSTEMHEADERS was introduced to cope with that.
+* Standard library headers must be treated differently and ```CODING_EXLUDESYSTEMHEADERS``` was introduced to cope with that.
 * A type, LineString, which consumes a full line of input as a string.
 
 # Generating Puzzle Solution Skeletons From Templates
-In order to get you quickly started on solving puzzles **CGF** provides a template to generate the skeleton of solutions for CodinGame puzzles. You just need to run a batch file and enter the name of the puzzle. This calls a small tool in tools\CGFPuzzleTemplate that uses the templates provided in this framework to generate the core set of files to start solving the puzzle: a [PuzzleName].cpp file containing the skeleton of a solution and a [PuzzleName]InputData.cs file in which you define the structures needed to parse the puzzle inputs.
+In order to get you quickly started on solving puzzles **CGF** provides a template to generate the skeleton of solutions for CodinGame puzzles. You just need to run a batch file and enter the name of the puzzle. This calls a small tool in ```tools\CGFPuzzleGenerator``` that uses the templates provided in this framework to generate the core set of files to start solving the puzzle: a [PuzzleName].cpp file containing the skeleton of a solution and a [PuzzleName]InputData.cs file in which you define the structures needed to parse the puzzle inputs.
 
 The template .cpp file includes some pragmas to enable some optimizations when compiling the code on the CodinGame platform.
 
@@ -104,9 +104,9 @@ For your class members you can use the types exposed by the codingFramework proj
 * string
 * bool
 
-If more types are needed a conversion can be added in ```CGFParserUtils.GetCPPStringForType``` in ```tools\CGFCodeGenerator\CGFCodeGenerator\CGFCodeGenerator\Core\CGFParserUtils.cs```. The code generator can be rebuilt with tools\CGFCodeGenerator\CGFCodeGenerator.sln.
+If more types are needed a conversion can be added in ```CGFParserUtils.GetCPPStringForType``` in ```tools\CGFCodeGenerator\CGFCodeGenerator\CGFCodeGenerator\Core\CGFParserUtils.cs```. The code generator can be rebuilt with ```tools\CGFCodeGenerator\CGFCodeGenerator.sln```.
 
-For arrays use must use the array attributes, [[FixedSizeArray]] or [[VariableSizeArray]], based on your need. This was done this way to support arrays whose size depend on another member serialized before the array when using [[VariableSizeArray]]. Members tagged with [[FixedSizeArray]] will be converted to c-style arrays while members tagged with [[VariableSizeArray]] will be converted to ```std::vector```.
+For arrays use must use the array attributes, [[FixedSizeArray]] or [[VariableSizeArray]], based on your need. This was done this way to support arrays whose size depend on another member serialized before the array when using [[VariableSizeArray]]. Members tagged with [[FixedSizeArray]] will be converted to ```std::array``` while members tagged with [[VariableSizeArray]] will be converted to ```std::vector```.
 
 The framework will take the .cs file and parse it using [Roslyn](https://docs.microsoft.com/en-ca/dotnet/csharp/roslyn-sdk/). The result is then used to generate the serialization code using [T4 text templates](https://docs.microsoft.com/en-us/visualstudio/modeling/code-generation-and-t4-text-templates). For every .cs file the code generator will create a .h and .inl file in the *generated* folder and a .user.inl file the source folder. The .user.inl file is meant to be used when specifying the [[Serialize]] attribute for custom serialization code. It will only be generated if it is not there and otherwise will not be touched. Both the .user.inl and the .inl file are included by the .h file. As such, only the .h file needs to be included in other files.
 
@@ -116,7 +116,7 @@ Shortcuts:
 * [generate_ProjectsAndCode.bat](#generate-projectsandcodebat)
 
 # Using the Preprocessor to Generate a File for CodinGame Submission
-This framework uses the C/C++ preprocessor to allow you to work in many files and combine everything into one file for submission to CodinGame. The preprocessor is the first step in the compilation process that deals with all the preprocessor directives such as #include, #define, #if defined, etc. #if defined statements allows you to conditionally select different parts of the code to compile based on the stated conditions. #define macros will be replaced by the resolved macro. #include will be replaced by the contents of the included file.
+***CGF*** uses the C/C++ preprocessor to allow you to work in many files and combine everything into one file for submission to CodinGame. The preprocessor is the first step in the compilation process that deals with all the preprocessor directives such as #include, #define, #if defined, etc. #if defined statements allows you to conditionally select different parts of the code to compile based on the stated conditions. #define macros will be replaced by the resolved macro. #include will be replaced by the contents of the included file.
 
 One particularity about #include statements is that we only want the includes to be replaced by the preprocessor when dealing with our includes in order to combine everything into one file. However, we do not want this behavior for system includes, that is includes from the standard library. The way around this in this framework is to precede system includes with the ```CODING_EXLUDESYSTEMHEADERS``` macro for code that is submitted to CodinGame. Concretely it is used like the following:
 
@@ -128,12 +128,12 @@ CODING_EXLUDESYSTEMHEADERS#include <iostream>
 #endif
 ```
 
-CODING_EXLUDESYSTEMHEADERS is only defined to nothing when generating the files for CodinGame submission. Otherwise it is not defined. Thus, the end result of the above example will generate ```#include <iostream>``` both when compiling normally and when only running the preprocessor.
+```CODING_EXLUDESYSTEMHEADERS``` is only defined to nothing when generating the files for CodinGame submission. Otherwise it is not defined. Thus, the end result of the above example will generate ```#include <iostream>``` both when compiling normally and when only running the preprocessor. A bit of a pain but workable!
 
 Shortcuts:
 
 * [generate_FilesForCodingame.bat](#generate-filesforcodingamebat)
-    * **Note:** This will generate a link error for each .cpp file as the build process still expects an .obj file to be generated for each .cpp.
+    * **Note:** This will generate a link error for each .cpp file as the build process still expects an .obj file to be generated for each .cpp. The resulting .i file can still be used if it compiles correctly!
 
 # Solution Configuration
 
@@ -144,9 +144,11 @@ The solution has three configurations:
 * Release
     * Used for working locally and you want more performance.
 * PreprocessToFile
-    * Used for generating files to submit to CodinGame. Files are generated with the following path: temp\intermediate[INSERT_PROJECT_NAME]_win32_retail[INSERT_PROJECT_NAME].i. You can also use tools/generate_FilesForCodingame.bat to compile the PreprocessToFile configuration.
+    * Used for generating files to submit to CodinGame. Files are generated with the following path: temp\intermediate[INSERT_PROJECT_NAME]_win32_retail[INSERT_PROJECT_NAME].i. You can also use [generate_FilesForCodingame.bat](#generate-filesforcodingamebat) to compile the PreprocessToFile configuration.
 
 # Batch Files
+These utilities are found under the ```tools\``` folder.
+
 ## bootstrap.bat
 First batch file that should be run to complete the CGF setup so that tools are compiled and ready to be run.
 
@@ -169,7 +171,7 @@ Runs the following batch files in order:
 This generates projects twice. The first time only the C# projects are generated for use by the code generation. Once the code generation has run and has potentially generated new files we run the project generation a second time but this time generating both cpp and C# projects.
 
 ## generate_Puzzle.bat
-Generates the skeleton of a solution for a specific puzzle using the templates provided. It then runs generate_PuzzleLogFiles.bat.
+Generates the skeleton of a solution for a specific puzzle using the templates provided. It then runs [_generate_PuzzleLogFiles.bat](#-generate-puzzlelogfiles).
 
 # Private Batch Files
 These are not meant to be called manually and are instead used by other batch files.
@@ -189,11 +191,11 @@ Creates two files:
 # Summary of Particularities of Working With This Framework
 * One cpp per project
 * Use .h and .inl instead of .h and .cpp, and include the .inl at the end of your .h
-* When running locally it will try to read inputs from [PuzzleName].txt, when running on CodingGame it will read it from std::cin
-* CODING_LOCALDEBUGGING is only defined when working locally
-* All system includes must be preceded by CODING_EXCLUDESYSTEMHEADERS. This is needed to avoid having the preprocessor including the system file when generating a file for CodinGame.
+* When running locally it will try to read inputs from [PuzzleName].txt, when running on CodingGame it will read it from ```std::cin```
+* ```CODING_LOCALDEBUGGING``` is only defined when working locally
+* All system includes must be preceded by ```CODING_EXCLUDESYSTEMHEADERS```. This is needed to avoid having the preprocessor including the system file when generating a file for CodinGame.
     * System include example: CODING_EXCLUDESYSTEMHEADERS#include <iostream>
     * User include example: #include <codingame/defines.h>
-* The Logging class is used to output the input data logs so that they can easily be parsed. Lines starting with Log: will be considered as input data.
-    * Logging::LogDebug can be used to log any additional debug logs needed.
-    * You can also use printf and other logging methods as long as you don't precede your logs with Log: to avoid confusing the log parser.
+* The Logging class is used to output the input data logs so that they can easily be parsed. Lines starting with ```Log:``` will be considered as input data.
+    * ```Logging::LogDebug``` can be used to log any additional debug logs needed.
+    * You can also use ```printf``` and other logging methods as long as you don't precede your logs with ```Log:``` to avoid confusing the log parser.
