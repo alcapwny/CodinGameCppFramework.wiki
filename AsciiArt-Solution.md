@@ -1,7 +1,10 @@
 [AsciiArt](https://www.codingame.com/ide/puzzle/ascii-art) is a puzzle classified as easy available on CodinGame. It is a puzzle where you are given a word to write out in ascii art in the format provided as input.
 This page assumes that you've already solved the [Onboarding](Onboarding-Solution) puzzle with the help of this framework.
 
-[TOC]
+- [Input Setup](#input-setup)
+- [Input Processing](#input-processing)
+- [Coding the Puzzle Solution](#coding-the-puzzle-solution)
+- [Submitting the Solution to CodinGame](#submitting-the-solution-to-codingame)
 
 # Input Setup
 You will receive 4 sets of inputs at the start of the puzzle which is called global input this in framework. This puzzle does not provide any frame inputs.
