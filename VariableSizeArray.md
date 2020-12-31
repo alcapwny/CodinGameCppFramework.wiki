@@ -16,8 +16,7 @@ arraySizeFieldName should be the name of an integer field that is serialized bef
 
 ## Example
 
-```
-#!csharp
+```c#
 [GlobalData]
 public class HorseRacingDualsGlobalInputData
 {
