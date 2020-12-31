@@ -17,9 +17,9 @@ This is intended to go in a bit more detail into the different elements that mak
   * [generate_ProjectsAndCode.bat](#generate_projectsandcodebat)
   * [generate_Puzzle.bat](#generate_puzzlebat)
 - [Private Batch Files](#private-batch-files)
-  * [_generate_Projects.bat](#-generate_projectsbat)
-  * [_generate_ProjectsForCodeGen.bat](#-generate_projectsforcodegenbat)
-  * [_generate_PuzzleLogFiles.bat](#-generate_puzzlelogfilesbat)
+  * [_generate_Projects.bat](#_generate_projectsbat)
+  * [_generate_ProjectsForCodeGen.bat](#_generate_projectsforcodegenbat)
+  * [_generate_PuzzleLogFiles.bat](#_generate_puzzlelogfilesbat)
 - [Summary of Particularities of Working With This Framework](#summary-of-particularities-of-working-with-this-framework)
 
 # Framework Overview
