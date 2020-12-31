@@ -1,5 +1,27 @@
 This is intended to go in a bit more detail into the different elements that make up CGF.
 
+- [Framework Overview](#framework-overview)
+- [Folder Structure](#folder-structure)
+- [Puzzle Structure](#puzzle-structure)
+- [Solution and Project Structure](#solution-and-project-structure)
+- [CodingFramework](#codingframework)
+- [Generating Puzzle Solution Skeletons From Templates](#generating-puzzle-solution-skeletons-from-templates)
+- [Code Generation](#code-generation)
+- [Using the Preprocessor to Generate a File for CodinGame Submission](#using-the-preprocessor-to-generate-a-file-for-codingame-submission)
+- [Solution Configuration](#solution-configuration)
+- [Batch Files](#batch-files)
+  * [bootstrap.bat](#bootstrapbat)
+  * [cleanup_generated.bat](#cleanup-generatedbat)
+  * [generate_Code.bat](#generate-codebat)
+  * [generate_FilesForCodingame.bat](#generate-filesforcodingamebat)
+  * [generate_ProjectsAndCode.bat](#generate-projectsandcodebat)
+  * [generate_Puzzle.bat](#generate-puzzlebat)
+- [Private Batch Files](#private-batch-files)
+  * [_generate_Projects.bat](#-generate-projectsbat)
+  * [_generate_ProjectsForCodeGen.bat](#-generate-projectsforcodegenbat)
+  * [_generate_PuzzleLogFiles.bat](#-generate-puzzlelogfilesbat)
+- [Summary of Particularities of Working With This Framework](#summary-of-particularities-of-working-with-this-framework)
+
 # Framework Overview
 **CodinGame C++ Framework (CGF)** is a C++ framework for CodinGame that has a goal of making you more productive at solving puzzles. It uses classes defined in C# tagged with specific attributes to generate C++ code used to parse inputs for the puzzles. The parsing and code generation is done using a combination of Roslyn, C# and T4 text templates. It uses Sharpmake to generate a solution which gathers all the puzzles projects together. It uses the C++ preprocessor to merge the contents of all the different files used to solve one puzzle into one file for easy submission to CodinGame. Finally it also provides some tools to generate the skeleton of solutions to puzzles and parse logs to generate inputs for local debugging. This comes with a set of batch files to trigger the different elements of this framework.
 
@@ -42,13 +64,13 @@ This is intended to go in a bit more detail into the different elements that mak
 
 Each puzzle has it's own project which is generated based on the presence of .cpp files within the codingamePuzzles subfolders. Furthermore, as CodinGame essentially only allows one file per puzzle, the .cpp file is used as the starting point to generate the final file to be sent to CodinGame. For these reasons there should only be one .cpp file in each puzzle folder. A project is also generated for the contents of the codingameFramework folder, the project where all the shared code resides. Move whatever code that can be used by more than one puzzle in this project.
 
-Each puzzle project has a .cpp file for the puzzle, .cs files for the definition of structures of what needs to be parsed for the puzzle and additional .h/.inl files as needed for your own code. These files should reside in the *source* folder. The .h/.inl files act as a replacement for .h/.cpp files because, as mentioned above, there should only be one .cpp per puzzle. Unfortunately, this means that the .h file must include the .inl file at the end to allow for everything to be merged into one file. See Using the Preprocessor to Generate a File For Submission for more info.
+Each puzzle project has a .cpp file for the puzzle, .cs files for the definition of structures of what needs to be parsed for the puzzle and additional .h/.inl files as needed for your own code. These files should reside in the *source* folder. The .h/.inl files act as a replacement for .h/.cpp files because, as mentioned above, there should only be one .cpp per puzzle. Unfortunately, this means that the .h file must include the .inl file at the end to allow for everything to be merged into one file. See [Using the Preprocessor to Generate a File for CodinGame Submission](#using-the-preprocessor-to-generate-a-file-for-codingame-submission) for more info.
 
 A *generated* folder within each project folder is where all the generated code will be located. No files should be manually added to this folder.
 
 Shortcuts:
 
-* generate_ProjectsAndCode.bat
+* [generate_ProjectsAndCode.bat](#generate-projectsandcodebat)
 
 # CodingFramework
 CodingFramework is the project where all the code that is common between different puzzles should reside. It comes with a small utilities to help writing puzzle solutions.
@@ -68,7 +90,7 @@ The template .cpp file includes some pragmas to enable some optimizations when c
 
 Shortcuts:
 
-* generate_Puzzle.bat
+* [generate_Puzzle.bat](#generate-puzzlebat)
 
 # Code Generation
 Every puzzle has inputs that need to be parsed and fed to the puzzle solution logic. This kind of code needs to be rewritten for each puzzle and can be a bit repetitive to write. As such, **CGF** provides a solution through code generation to ease the process of writing the serialization code.
@@ -90,8 +112,8 @@ The framework will take the .cs file and parse it using [Roslyn](https://docs.mi
 
 Shortcuts:
 
-* generate_Code.bat
-* generate_ProjectsAndCode.bat
+* [generate_Code.bat](#generate-codebat)
+* [generate_ProjectsAndCode.bat](#generate-projectsandcodebat)
 
 # Using the Preprocessor to Generate a File for CodinGame Submission
 This framework uses the C/C++ preprocessor to allow you to work in many files and combine everything into one file for submission to CodinGame. The preprocessor is the first step in the compilation process that deals with all the preprocessor directives such as #include, #define, #if defined, etc. #if defined statements allows you to conditionally select different parts of the code to compile based on the stated conditions. #define macros will be replaced by the resolved macro. #include will be replaced by the contents of the included file.
@@ -110,7 +132,7 @@ CODING_EXLUDESYSTEMHEADERS is only defined to nothing when generating the files 
 
 Shortcuts:
 
-* generate_FilesForCodingame.bat
+* [generate_FilesForCodingame.bat](#generate-filesforcodingamebat)
     * **Note:** This will generate a link error for each .cpp file as the build process still expects an .obj file to be generated for each .cpp.
 
 # Solution Configuration
@@ -140,9 +162,9 @@ Builds the merged code files to be submitted to CodinGame. These files are gener
 ## generate_ProjectsAndCode.bat
 Runs the following batch files in order:
 
-1. _generate_ProjectsForCodeGen.bat
-1. generate_Code.bat
-1. _generate_Projects.bat
+1. [_generate_ProjectsForCodeGen.bat](#-generate-projectsforcodegenbat)
+1. [generate_Code.bat](#generate-codebat)
+1. [_generate_Projects.bat](#-generate-projectsbat)
 
 This generates projects twice. The first time only the C# projects are generated for use by the code generation. Once the code generation has run and has potentially generated new files we run the project generation a second time but this time generating both cpp and C# projects.
 
@@ -165,7 +187,7 @@ Creates two files:
 1. A batch file that runs the log parser on the text file and generates a new file containing a set of inputs that can be used to debug a puzzle locally.
 
 # Summary of Particularities of Working With This Framework
-* one cpp per project
+* One cpp per project
 * Use .h and .inl instead of .h and .cpp, and include the .inl at the end of your .h
 * When running locally it will try to read inputs from [PuzzleName].txt, when running on CodingGame it will read it from std::cin
 * CODING_LOCALDEBUGGING is only defined when working locally
