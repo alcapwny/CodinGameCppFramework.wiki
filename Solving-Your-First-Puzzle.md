@@ -10,7 +10,7 @@
     * This will compile the tools needed by this framework and generate the codingame solution so that you can start working on puzzles.
 1. **Optional:** Setup Sharpmake.
     1. To help debug changes to the sharpmake scripts you can get the Sharpmake submodule and run ```dependencies\Sharpmake\bootstrap.bat```. This will generate ```Sharpmake.sln```.
-    1. Add ```tools\Sharpmake.CGF\Sharpmake.CGF.csproj``` to ```Sharpmake.sln```.
+    1. Add ```tools\Sharpmake.CGF\Sharpmake.CGF.csproj``` as an existing project to ```Sharpmake.sln```.
     1. Add the following command line option to the ```Sharpmake.Application``` debug arguments: ```/sources(@"..\..\..\Sharpmake.CGF\main.sharpmake.cs") /verbose```
 1. **Optional:** Open ```tools\CGFCodeGenerator\CGFCodeGenerator.sln``` and add the following command line option to your debug arguments: ```..\..\build\generated\codingamecodegen.sln```. If you make any changes to the code generator this will allow you to test your changes on your .cs files.
 
