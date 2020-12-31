@@ -36,7 +36,7 @@ This is intended to go in a bit more detail into the different elements that mak
     \...
         \source                   | Source files for individual puzzles, one cpp per project folder
         \generated                | Generated source files by code generator go here
-\data                             | Puzzle log related files
+\data                             | Puzzle log related files. Projects will have their working directory set to this folder.
 \dependencies                     | Other projects used within CGF
     \Sharpmake                    | Sharpmake - a project/solution generator written in C#
 \tools                            | Contains various tools and batch files that help working with the framework
