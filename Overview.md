@@ -198,8 +198,8 @@ Creates two files:
 * When running locally it will try to read inputs from [PuzzleName].txt, when running on CodingGame it will read it from ```std::cin```
 * ```CODING_LOCALDEBUGGING``` is only defined when working locally
 * All system includes must be preceded by ```CODING_EXCLUDESYSTEMHEADERS```. This is needed to avoid having the preprocessor including the system file when generating a file for CodinGame.
-    * System include example: CODING_EXCLUDESYSTEMHEADERS#include <iostream>
-    * User include example: #include <codingame/defines.h>
+    * System include example: ```CODING_EXCLUDESYSTEMHEADERS#include <iostream>```
+    * User include example: ```#include <codingame/defines.h>```
 * The Logging class is used to output the input data logs so that they can easily be parsed. Lines starting with ```Log:``` will be considered as input data.
     * ```Logging::LogDebug``` can be used to log any additional debug logs needed.
     * You can also use ```printf``` and other logging methods as long as you don't precede your logs with ```Log:``` to avoid confusing the log parser.
