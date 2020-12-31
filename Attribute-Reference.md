@@ -1,6 +1,6 @@
 # Attribute Reference
 
-List of attributes supported by CGF.
+List of C# attributes supported by the ***CGF*** code generator.
 
 Attribute | Applies To | Description
 -|-|-
