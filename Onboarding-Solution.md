@@ -1,15 +1,18 @@
 [Onboarding](https://www.codingame.com/ide/puzzle/onboarding) is the introductory puzzle available on CodinGame. It offers a simple puzzle where, each turn, you must shoot the closest enemy ships flying towards you.
 
-[TOC]
+- [Input Setup](#input-setup)
+- [Input Processing](#input-processing)
+- [Coding the Puzzle Solution](#coding-the-puzzle-solution)
+- [Submitting the Solution to CodinGame](#submitting-the-solution-to-codingame)
 
-# Input Setup #
+# Input Setup
 Every turn you will receive two enemy names and their distance to you, all on one line. This puzzle does not provide any global input.
 
 The input received every frame is in this format: ```enemy1Name enemy1Distance enemy2Name enemy2Distance```
 
 The **enemy names** can be interpreted as **strings** and the **enemy distances** can be interpreted as **integers**.
 
-# Input Processing #
+# Input Processing
 Follow the puzzle solving steps up to [Step 4 of Solving Your First Puzzle](Solving-Your-First-Puzzle#setup-per-puzzle). This will assume that you used Onboarding as your puzzle name.
 
 Open OnboardingInputData.cs. You'll notice that two classes have already been created for you: 
@@ -55,7 +58,7 @@ The [GroupWithNext] attribute needs to be used on a member to indicate that the 
 
 With OnboardingFrameInputData done, we can now proceed to [Step 5 of Solving Your First Puzzle](Solving-Your-First-Puzzle#setup-per-puzzle) and run the code generation using ```tools\generate_Code.bat```. Since we've only iterated on an existing .cs file we do not need to regenerate the projects. If we had added a new .cs file we would have run ```tools\generate_ProjectsAndCode.bat``` instead to first generate the C# projects with the new .cs, run the code generation to generate the .h, .inl and .user.inl, and then regenerate the main CodinGame solution and cpp projects.
 
-# Coding the Puzzle Solution #
+# Coding the Puzzle Solution
 At [Step 6 of Solving Your First Puzzle](Solving-Your-First-Puzzle#setup-per-puzzle), we now start from a freshly generated puzzle solution skeleton which looks like the following for Onboarding:
 
 
@@ -235,7 +238,7 @@ int main()
 
 ```
 
-# Submitting the Solution to CodinGame #
+# Submitting the Solution to CodinGame
 Now that we've coded our solution it is now time to test it. We can now proceed with [Steps 7 to 10 of Solving Your First Puzzle](Solving-Your-First-Puzzle#setup-per-puzzle) to generate the file that contains all the code needed for this solution and submit it to CodinGame.
 
 If at Step 11 the test case has failed, which we can force by flipping the if condition in the game loop code, we ideally want to debug this locally. To do this we go to the CodinGame IDE's console output window, by default at the bottom left, and copy all the text in the Console output window. We then paste this in the file that was created for this purpose, bin\OnboardingLog.txt. We can then run bin\OnboardingLogParser.bat which will parse the log file and generate bin\Onboarding.txt - the file that is expected to contain the puzzle inputs when debugging locally. We can then debug the puzzle locally within Visual Studio, fix the issue, and follow the [Steps 7 to 10 of Solving Your First Puzzle](Solving-Your-First-Puzzle#setup-per-puzzle) to submit the code to CodinGame again.
