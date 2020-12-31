@@ -165,6 +165,8 @@ Runs the code generation on the codingame solution.
 ## generate_FilesForCodingame.bat
 Builds the merged code files to be submitted to CodinGame. These files are generated at the following path: temp\intermediatePROJECT_NAME_win32_retailPROJECT_NAME.i.
 
+Note: This will generate a link error for each .cpp file as the build process still expects an .obj file to be generated for each .cpp. The resulting .i file can still be used if it compiles correctly!
+
 ## generate_ProjectsAndCode.bat
 Runs the following batch files in order:
 
@@ -175,7 +177,7 @@ Runs the following batch files in order:
 This generates projects twice. The first time only the C# projects are generated for use by the code generation. Once the code generation has run and has potentially generated new files we run the project generation a second time but this time generating both cpp and C# projects.
 
 ## generate_Puzzle.bat
-Generates the skeleton of a solution for a specific puzzle using the templates provided. It then runs [_generate_PuzzleLogFiles.bat](#_generate_puzzlelogfiles).
+Generates the skeleton of a solution for a specific puzzle using the templates provided. It then runs [_generate_PuzzleLogFiles.bat](#_generate_puzzlelogfilesbat).
 
 # Private Batch Files
 These are not meant to be called manually and are instead used by other batch files.
