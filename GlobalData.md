@@ -15,8 +15,7 @@ None
 
 ## Example
 
-```
-#!csharp
+```c#
 [GlobalData]
 public class ChuckNorrisGlobalInputData
 {
