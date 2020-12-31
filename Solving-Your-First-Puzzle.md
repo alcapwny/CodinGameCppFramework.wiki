@@ -21,11 +21,11 @@
 1. Open the solution, set the startup project to PUZZLE_NAME
 1. Open the ```PUZZLE_NAMEInputData.cs``` file and add members that need to be serialized with the appropriate attributes
 1. Run ```tools\generate_Code.bat```. This will run the code generator. While you can run ```tools\generate_ProjectsAndCode.bat``` it is only necessary when new files are added. If no new files are added ```tools\generate_Code.bat``` will be a bit faster.
-1. Write the solution to the PUZZLE_NAME puzzle starting from skeleton in PUZZLE_NAME.cpp.
+1. Write the solution to the PUZZLE_NAME puzzle starting from skeleton in ```PUZZLE_NAME.cpp```.
 1. Compile to make sure everything is fine.
 1. Run ```tools\generate_CodeForCodingame.bat```.
 1. Find the preprocessed file in ```temp\intermediate\PUZZLE_NAME_win32_retail\PUZZLE_NAME.i``` and copy its contents to the CodinGame IDE.
 1. Submit your code to CodinGame.
-1. If some test cases fail copy paste the contents of the output window into the PUZZLE_NAMELog.txt file and run the PUZZLE_NAMELogParser.bat. This will generate the PUZZLE_NAME.txt file which will be read when running your solution local.
+1. If some test cases fail copy paste the contents of the output window into the ```data\PUZZLE_NAMELog.txt``` file and run the ```data\PUZZLE_NAMELogParser.bat```. This will generate the PUZZLE_NAME.txt file which will be read when running your solution local.
     1. **Note:** If there is too much output per frame it will be truncated. As far as I know there is no workaround for this except reducing the amount of logs generated when possible, or trying to debug the code using other test cases.
 1. Iterate on your solution until all test cases pass, repeating steps 6-11 as often as necessary.
