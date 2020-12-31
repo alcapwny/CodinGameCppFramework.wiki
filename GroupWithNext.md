@@ -15,8 +15,7 @@ None
 
 ## Example
 
-```
-#!csharp
+```c#
 [FrameData]
 public class OnboardingFrameInputData
 {
