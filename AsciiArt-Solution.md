@@ -23,7 +23,7 @@ Start by opening ```AsciiArtInputData.cs``` to work on describing the input form
 
 For the global data you can see that there are a few lines of input where we need to read the whole line. In order to do this we will use the ```LineString``` class which is provided by this framework to do exactly that. ```LineString``` is simply a wrapper around a string with but with a [[Serialize]] attribute with the ```SerializeFlags.CallbackFullLine``` flag. It implements custom serialization code in the ```LineString.user.inl``` file to read and write a full line.
 
-Back to the input, we first read the width and height inputs as ints. We can then use the ```LineString``` to read the string to output in ascii. And finally, we need to read ```height``` number of string lines. To do this we read the next set of inputs with a ```LineString``` with the [[VariableSizeArray]] attribute using the height variable name as the parameter to the attribute. This can look like the following:
+Back to the input, we first read the width and height inputs as ints. We can then use the ```LineString``` to read the string to output in ascii. And finally, we need to read ```height``` number of string lines. To do this we read the next set of inputs with a ```LineString``` with the [[Array]] attribute using the height variable name as the parameter to the attribute. This can look like the following:
 
 ```c#
 [GlobalData]
@@ -33,7 +33,7 @@ public class AsciiArtGlobalInputData
     public int m_Height;
     public LineString m_Text;
 
-    [VariableSizeArray("m_Height")]
+    [Array("m_Height")]
     public LineString m_AsciiArtRows;
 }
 ```
