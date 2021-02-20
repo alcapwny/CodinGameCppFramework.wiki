@@ -27,29 +27,28 @@ This is intended to go in a bit more detail into the different elements that mak
 
 # Folder Structure
 ```
-#!
-\bin                              | Puzzle and tool executables
-\build                            | Projects and solution
-\codingameFramework               | Shared source files that aren't specifically part of any puzzle
-\codingamePuzzles                 | Puzzle files, one cpp per project folder
-    \[PuzzleName]
+\bin                                | Puzzle and tool executables
+\build                              | Projects and solution
+\codingameFramework                 | Shared source files that aren't specifically part of any puzzle
+\codingamePuzzles                   | Puzzle files, one cpp per project folder
+    \[OptionalFolder\][PuzzleName]  | Puzzles can be in sub-folders which will translate to a hierarchy of filters in Visual Studio
     \...
-        \source                   | Source files for individual puzzles, one cpp per project folder
-        \generated                | Generated source files by code generator go here
-\data                             | Puzzle log related files. Projects will have their working directory set to this folder.
-\dependencies                     | Other projects used within CGF
-    \Sharpmake                    | Sharpmake - a project/solution generator written in C#
-\tools                            | Contains various tools and batch files that help working with the framework
-    \CGFCodeGenerator             | Code generator code and solution
-    \CGFLogParser                 | Project that generates a clean input log for local debugging from a CodinGame IDE output
-    \CGFPuzzleGenerator           | Project to generate initial puzzle code from template
-    \CGFPuzzleTemplate            | Template for initial puzzle code, used by the file generator
-    \Sharpmake.CGF                | The CGF Sharpmake files to generate the projects and solutions for the puzzles and some tools
+        \source                     | Source files for individual puzzles, one cpp per project folder
+        \generated                  | Generated source files by code generator go here
+\data                               | Puzzle log related files. Projects will have their working directory set to this folder.
+\dependencies                       | Other projects used within CGF
+    \Sharpmake                      | Sharpmake - a project/solution generator written in C#
+\tools                              | Contains various tools and batch files that help working with the framework
+    \CGFCodeGenerator               | Code generator code and solution
+    \CGFLogParser                   | Project that generates a clean input log for local debugging from a CodinGame IDE output
+    \CGFPuzzleGenerator             | Project to generate initial puzzle code from template
+    \CGFPuzzleTemplate              | Template for initial puzzle code, used by the file generator
+    \Sharpmake.CGF                  | The CGF Sharpmake files to generate the projects and solutions for the puzzles and some tools
 ```
 # Puzzle Structure
 ```
 \codingamePuzzles
-    \[PuzzleName]
+    \[OptionalFolder\][PuzzleName]
         \source
             \[PuzzleName].cpp               | Main puzzle source file. Every puzzle should only contain one cpp file
             \[PuzzleName]InputData.cs       | C# source file that define the puzzle's input data
@@ -62,7 +61,7 @@ This is intended to go in a bit more detail into the different elements that mak
 # Solution and Project Structure
 [Sharpmake](https://github.com/ubisoftinc/Sharpmake) is used to generate the project files for the different puzzles. Sharpmake is a project generator where both the generator and the project definition files are written in C#.
 
-Each puzzle has it's own project which is generated based on the presence of .cpp files within the codingamePuzzles subfolders. Furthermore, as CodinGame essentially only allows one file per puzzle, the .cpp file is used as the starting point to generate the final file to be sent to CodinGame. For these reasons there should only be one .cpp file in each puzzle folder. A project is also generated for the contents of the codingameFramework folder, the project where all the shared code resides. Move whatever code that can be used by more than one puzzle in this project.
+Each puzzle has it's own project which is generated based on the presence of .cpp files within the codingamePuzzles sub-folders. Furthermore, as CodinGame essentially only allows one file per puzzle, the .cpp file is used as the starting point to generate the final file to be sent to CodinGame. For these reasons there should only be one .cpp file in each puzzle folder. A project is also generated for the contents of the codingameFramework folder, the project where all the shared code resides. Move whatever code that can be used by more than one puzzle in this project.
 
 Each puzzle project has a .cpp file for the puzzle, .cs files for the definition of structures of what needs to be parsed for the puzzle and additional .h/.inl files as needed for your own code. These files should reside in the *source* folder. The .h/.inl files act as a replacement for .h/.cpp files because, as mentioned above, there should only be one .cpp per puzzle. Unfortunately, this means that the .h file must include the .inl file at the end to allow for everything to be merged into one file. See [Using the Preprocessor to Generate a File for CodinGame Submission](#using-the-preprocessor-to-generate-a-file-for-codingame-submission) for more info.
 
