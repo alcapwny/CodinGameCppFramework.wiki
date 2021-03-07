@@ -104,6 +104,9 @@ For your class members you can use the types exposed by the codingFramework proj
 
 * int
 * uint
+* long
+* ulong
+* float
 * string
 * bool
 
