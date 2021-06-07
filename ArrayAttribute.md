@@ -10,11 +10,11 @@ Fields
 ### **ArrayAttribute(string arraySizeFieldName)**
 Creates a 1d array. Pass in the name of the member to be used as the array size.
 
-### **ArrayAttribute(string arrayXSizeFieldName, string arrayYSizeFieldName)**
-Creates a 2d array. Pass in the name of the members to be used as the dimension sizes.
-
 ### **ArrayAttribute(uint arraySize)**
 Creates a 1d array. Pass in the size of the array.
+
+### **ArrayAttribute(string arrayXSizeFieldName, string arrayYSizeFieldName)**
+Creates a 2d array. Pass in the name of the members to be used as the dimension sizes.
 
 ### **ArrayAttribute(uint arrayXSize, uint arrayYSize)**
 Creates a 2d array. Pass in the size for both dimensions.
@@ -29,7 +29,7 @@ Creates a 2d array. Pass in the the name of the member to used as the x dimensio
 ### **string arraySizeFieldName**
 arraySizeFieldName should be the name of an integer field that is serialized before the tagged member.
 
-### **uintarraySize**
+### **uint arraySize**
 arraySize is an unsigned integer that represents the size of the array.
 
 ## Example
