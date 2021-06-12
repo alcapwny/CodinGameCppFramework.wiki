@@ -1,3 +1,5 @@
+**This page is deprecated and will be replaced by [[Extend]]. Should be updated in the next few days.**
+
 # Serialize Attribute
 
 ## Description
