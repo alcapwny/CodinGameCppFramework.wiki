@@ -44,15 +44,12 @@ With ```AsciiArtGlobalInputData``` done, we can now proceed to [Step 6 of Solvin
 Starting with the main in the AsciiArt's solution skeleton, we can get rid of the whole game loop as there isn't any frame data.
 
 ```c++
-
 int main()
 {
     Game game("AsciiArt.txt");
-    std::istream& dataStream = game.GetDataStream();
 
     AsciiArtGlobalInputData globalData;
-    dataStream >> globalData;
-    Logging::GetInputDataStream() << globalData;
+    game.SerializeGlobalData(globalData);
 
     return 0;
 }
@@ -63,9 +60,7 @@ Quickly going over this version of the solution, we first go over all the letter
 
 The final solution can look something like this:
 
-
 ```c++
-
 #if !defined(CODING_LOCALDEBUGGING)
 #pragma GCC optimize "O3,omit-frame-pointer,inline"
 #endif
@@ -82,8 +77,10 @@ The final solution can look something like this:
 /////////////////////////////////////////////////////////////////////////////////////
 // Includes
 
-#include <codingame/game.h>
+#include <codingame/defines.h>
+#include <codingame/assert.h>
 #include <codingame/logging.h>
+#include <codingame/game.h>
 
 #include <AsciiArtInputData.h>
 
@@ -95,8 +92,7 @@ int main()
     std::istream& dataStream = game.GetDataStream();
 
     AsciiArtGlobalInputData globalData;
-    dataStream >> globalData;
-    Logging::GetInputDataStream() << globalData;
+    game.SerializeGlobalData(globalData);
 
     const int textLength = globalData.m_Text.m_String.size();
     const char* text = globalData.m_Text.m_String.c_str();
@@ -138,8 +134,7 @@ int main()
 
     return 0;
 }
-
 ```
 
 # Submitting the Solution to CodinGame #
-We can now proceed and finish the steps in [Solving Your First Puzzle](Solving-Your-First-Puzzle#setup-per-puzzle) to generate the code for submission to CodinGame and submit it.
+We can now proceed and finish the steps in [Solving Your First Puzzle](Solving-Your-First-Puzzle#setup-per-puzzle) to generate the code for submission to CodinGame, run the test cases, and submit it.
