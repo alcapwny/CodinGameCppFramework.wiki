@@ -110,6 +110,7 @@ For your class members you can use the types exposed by the codingFramework proj
 * long
 * ulong
 * float
+* double
 * string
 * bool
 
@@ -117,7 +118,7 @@ If more types are needed a conversion can be added in ```CGFParserUtils.GetCPPSt
 
 For arrays use must use the array attribute, [[Array]]. This was done this way to support arrays whose size depend on another member which is serialized before the array. The array attribute currently supports up to 2 dimensions but can be easily extended to more if needed. Array dimensions using a fixed size will be converted to ```std::array``` while dimensions using a variable size based on another member will be converted to ```std::vector```.
 
-The framework will take the .cs file and parse it using [Roslyn](https://docs.microsoft.com/en-ca/dotnet/csharp/roslyn-sdk/). The result is then used to generate the serialization code using [T4 text templates](https://docs.microsoft.com/en-us/visualstudio/modeling/code-generation-and-t4-text-templates). For every .cs file the code generator will create a .h and .inl file in the *generated* folder and a .user.inl file the source folder. The .user.inl file is meant to be used when specifying the [[Serialize]] attribute for custom serialization code. It will only be generated if it is not there and otherwise will not be touched. Both the .user.inl and the .inl file are included by the .h file. As such, only the .h file needs to be included in other files.
+The framework will take the .cs file and parse it using [Roslyn](https://docs.microsoft.com/en-ca/dotnet/csharp/roslyn-sdk/). The result is then used to generate the serialization code using [T4 text templates](https://docs.microsoft.com/en-us/visualstudio/modeling/code-generation-and-t4-text-templates). For every .cs file the code generator will create a .h and .inl file in the *generated* folder and a .user.inl file the *source* folder. The .user.inl file is used when specifying the [[Extend]] attribute. This attribute is used to allow you to add custom code to a serialized type as well as optionally override the serialization code. The .user.inl file will be regenerated as long as it hasn't been modified by hand. Both the .user.inl and the .inl file are included by the .h file. As such, only the .h file needs to be included in other files.
 
 Shortcuts:
 
