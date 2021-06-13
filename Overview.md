@@ -7,6 +7,7 @@ This is intended to go in a bit more detail into the different elements that mak
 - [CodingFramework](#codingframework)
 - [Generating Puzzle Solution Skeletons From Templates](#generating-puzzle-solution-skeletons-from-templates)
 - [Code Generation](#code-generation)
+- [Visualization](#visualization)
 - [Using the Preprocessor to Generate a File for CodinGame Submission](#using-the-preprocessor-to-generate-a-file-for-codingame-submission)
 - [Solution Configuration](#solution-configuration)
 - [Batch Files](#batch-files)
