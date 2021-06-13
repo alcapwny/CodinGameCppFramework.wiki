@@ -125,6 +125,10 @@ Shortcuts:
 * [generate_Code.bat](#generate_codebat)
 * [generate_ProjectsAndCode.bat](#generate_projectsandcodebat)
 
+# Visualization
+
+Some puzzles benefit from having some visualization to know what is happening with your algorithm. [Dear ImGui](https://github.com/ocornut/imgui) was integrated in order to help with this part. A drop-in helper, ***CGFImGui***, was added to take care of initializing the window, rendering device, and Dear ImGui. You can simply drop this helper into your puzzle solution code and call ***UpdateFrame*** every loop iteration. Then, just write the visualization code needed directly using the Dear ImGui API. Look at SampleOnboardingWithImGui for an example of how to use Dear ImGui.
+
 # Using the Preprocessor to Generate a File for CodinGame Submission
 ***CGF*** uses the C/C++ preprocessor to allow you to work in many files and combine everything into one file for submission to CodinGame. The preprocessor is the first step in the compilation process that deals with all the preprocessor directives such as #include, #define, #if defined, etc. #if defined statements allows you to conditionally select different parts of the code to compile based on the stated conditions. #define macros will be replaced by the resolved macro. #include will be replaced by the contents of the included file.
 
