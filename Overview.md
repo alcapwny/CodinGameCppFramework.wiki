@@ -62,6 +62,8 @@ This is intended to go in a bit more detail into the different elements that mak
             \[PuzzleName]InputData.inl      | C++ inline file generated from the .cs file
 ```
 
+In general the CGF prefix is added to things that can be considered as part of the framework whereas your code will end up in the folders prefixed with codingame.
+
 # Solution and Project Structure
 [Sharpmake](https://github.com/ubisoftinc/Sharpmake) is used to generate the project files for the different puzzles. Sharpmake is a project generator where both the generator and the project definition files are written in C#.
 
