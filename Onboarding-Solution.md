@@ -59,9 +59,7 @@ With OnboardingFrameInputData done, we can now proceed to [Step 5 of Solving You
 # Coding the Puzzle Solution
 At [Step 6 of Solving Your First Puzzle](Solving-Your-First-Puzzle#setup-per-puzzle), we now start from a freshly generated puzzle solution skeleton which looks like the following for Onboarding:
 
-
 ```c++
-
 #if !defined(CODING_LOCALDEBUGGING)
 #pragma GCC optimize "O3,omit-frame-pointer,inline"
 #endif
@@ -78,6 +76,8 @@ At [Step 6 of Solving Your First Puzzle](Solving-Your-First-Puzzle#setup-per-puz
 //////////////////////////////////
 // Includes
 
+#include <codingame/defines.h>
+#include <codingame/assert.h>
 #include <codingame/logging.h>
 #include <codingame/game.h>
 
@@ -88,31 +88,28 @@ At [Step 6 of Solving Your First Puzzle](Solving-Your-First-Puzzle#setup-per-puz
 int main()
 {
     Game game("Onboarding.txt");
-    std::istream& dataStream = game.GetDataStream();
 
     OnboardingGlobalInputData globalData;
-    dataStream >> globalData;
-    Logging::GetInputDataStream() << globalData;
+    game.SerializeGlobalData(globalData);
 
     // game loop
     while (Game::RunGameLoop(dataStream))
     {
         OnboardingFrameInputData frameData;
-        dataStream >> frameData;
-        Logging::GetInputDataStream() << frameData;
+        game.SerializeFrameData(frameData);
 
         // game loop code
     }
 
     return 0;
 }
-
 ```
+
 Starting from the top, there are a few things to note:
 
 * The first block is a block that enables different optimizations when the puzzle solution is being compiled on CodinGame. This was found online as a set of options that enables your code to run slightly faster, which can be useful when working one more complex solutions. The define ```CODING_LOCALDEBUGGING``` is only defined when working locally.
-```c++
 
+```c++
 #if !defined(CODING_LOCALDEBUGGING)
 #pragma GCC optimize "O3,omit-frame-pointer,inline"
 #endif
@@ -120,9 +117,7 @@ Starting from the top, there are a few things to note:
 
 * The next section is where system includes can be added. As noted in [Using the Preprocessor to Generate a File for CodinGame Submission](Overview#using-the-preprocessor-to-generate-a-file-for-codingame-submission), system includes must be treated differently so that they don't get included when generating a file for CodinGame submission.
 
-
 ```c++
-
 //////////////////////////////////
 // System includes
 
@@ -132,6 +127,7 @@ Starting from the top, there are a few things to note:
 //CODING_EXLUDESYSTEMHEADERS#include <iostream>
 #endif
 ```
+
 * This is then followed by the standard includes from the framework and the main function which makes use of the ```Game``` object provided by the framework. The ```Game``` object can load inputs from a local file when iterating locally and will feed the input for the global data and data every frame.
 
 If we focus back on the solution for Onboarding, we determined above that we don't need to process any global data. As such, we remove the part that processes the global data from the main and it could look like the following:
@@ -142,14 +138,12 @@ If we focus back on the solution for Onboarding, we determined above that we don
 int main()
 {
     Game game("Onboarding.txt");
-    std::istream& dataStream = game.GetDataStream();
 
     // game loop
     while (Game::RunGameLoop(dataStream))
     {
         OnboardingFrameInputData frameData;
-        dataStream >> frameData;
-        Logging::GetInputDataStream() << frameData;
+        game.SerializeFrameData(frameData);
 
         // game loop code
     }
@@ -195,6 +189,8 @@ With that done, the final solution could look like the following. Note that whil
 //////////////////////////////////
 // Includes
 
+#include <codingame/defines.h>
+#include <codingame/assert.h>
 #include <codingame/logging.h>
 #include <codingame/game.h>
 
@@ -205,16 +201,13 @@ With that done, the final solution could look like the following. Note that whil
 int main()
 {
     Game game("Onboarding.txt");
-    std::istream& dataStream = game.GetDataStream();
 
     // game loop
-    while (Game::RunGameLoop(dataStream))
+    while (game.RunGameLoop())
     {
         OnboardingFrameInputData frameData;
-        dataStream >> frameData;
-        Logging::GetInputDataStream() << frameData;
+        game.SerializeFrameData(frameData);
 
-        // game loop code
         if (frameData.m_Dist1 < frameData.m_Dist2)
         {
             std::cout << frameData.m_Enemy1 << std::endl;
