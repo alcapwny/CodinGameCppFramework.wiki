@@ -107,7 +107,7 @@ int main()
 
 Starting from the top, there are a few things to note:
 
-* The first block is a block that enables different optimizations when the puzzle solution is being compiled on CodinGame. This was found online as a set of options that enables your code to run slightly faster, which can be useful when working one more complex solutions. The define ```CODING_LOCALDEBUGGING``` is only defined when working locally.
+* The first block is a block that enables different optimizations when the puzzle solution is being compiled on CodinGame. This was found online as a set of options that enables your code to run faster, which can be useful when working on more complex solutions. The define ```CODING_LOCALDEBUGGING``` is only defined when working locally.
 
 ```c++
 #if !defined(CODING_LOCALDEBUGGING)
