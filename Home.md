@@ -18,7 +18,7 @@ To keep things tidy and help you reuse code between different puzzles **CGF** br
 
 ## Helpers
 
-**CGF** also comes with a few batch files to help with the following:
+**CGF** comes with a few batch files to help with the following:
 
 * Create puzzle solution skeletons
 * Generate the Visual Studio projects and solutions
