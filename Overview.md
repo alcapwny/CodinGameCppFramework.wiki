@@ -23,12 +23,14 @@ This is intended to go in a bit more detail into the different elements that mak
 - [Summary of Particularities of Working With This Framework](#summary-of-particularities-of-working-with-this-framework)
 
 # Framework Overview
-**CodinGame C++ Framework (CGF)** is a C++ framework for CodinGame that has a goal of making you more productive at solving puzzles. It uses classes defined in C# tagged with specific attributes to generate C++ code used to parse inputs for the puzzles. The parsing and code generation is done using a combination of Roslyn, C# and T4 text templates. It uses Sharpmake to generate a solution which gathers all the puzzles projects together. It uses the C++ preprocessor to merge the contents of all the different files used to solve one puzzle into one file for easy submission to CodinGame. Finally it also provides some tools to generate the skeleton of solutions to puzzles and parse logs to generate inputs for local debugging. This comes with a set of batch files to trigger the different elements of this framework.
+**CodinGame C++ Framework (CGF)** is a C++ framework for CodinGame that has a goal of making you more productive at solving puzzles. It uses classes defined in C# tagged with specific attributes to generate C++ code used to parse inputs for the puzzles. The parsing and code generation is done using a combination of Roslyn, C# and T4 text templates. It uses Sharpmake to generate a solution which gathers all the puzzles projects together. It uses the C++ preprocessor to merge the contents of all the different files used to solve one puzzle into one file for easy submission to CodinGame. It already has [Dear ImGui](https://github.com/ocornut/imgui) integrated with a helper to initialize Dear ImGui to make it easy to visualize your algorithms. Finally it also provides some tools to generate the skeleton of solutions to puzzles and parse logs to generate inputs for local debugging. This comes with a set of batch files to trigger the different elements of this framework.
 
 # Folder Structure
 ```
 \bin                                | Puzzle and tool executables
 \build                              | Projects and solution
+\cgfCore                            | Core code used for tools that are not included in the code generated for CodinGame
+\cgfImGui                           | Code that wraps the Dear ImGui intialization to make it easy to drop into a puzzle and start using ImGui
 \codingameFramework                 | Shared source files that aren't specifically part of any puzzle
 \codingamePuzzles                   | Puzzle files, one cpp per project folder
     \[OptionalFolder\][PuzzleName]  | Puzzles can be in sub-folders which will translate to a hierarchy of filters in Visual Studio
@@ -38,6 +40,7 @@ This is intended to go in a bit more detail into the different elements that mak
 \data                               | Puzzle log related files. Projects will have their working directory set to this folder.
 \dependencies                       | Other projects used within CGF
     \Sharpmake                      | Sharpmake - a project/solution generator written in C#
+    \imgui                          | Dear ImGui - a bloat-free GUI API
 \tools                              | Contains various tools and batch files that help working with the framework
     \CGFCodeGenerator               | Code generator code and solution
     \CGFLogParser                   | Project that generates a clean input log for local debugging from a CodinGame IDE output
@@ -52,7 +55,7 @@ This is intended to go in a bit more detail into the different elements that mak
         \source
             \[PuzzleName].cpp               | Main puzzle source file. Every puzzle should only contain one cpp file
             \[PuzzleName]InputData.cs       | C# source file that define the puzzle's input data
-            \[PuzzleName]InputData.user.inl | Generated only if not there, meant to be used with custom serialization code when the [[Serialize]] attribute is present on a type
+            \[PuzzleName]InputData.user.inl | Generated if not there or if it hasn't been modified by hand (uses a hash to determine this), meant to be used when the [[Extend]] attribute is present on a type
         \generated
             \[PuzzleName]InputData.h        | C++ header file generated from the .cs file
             \[PuzzleName]InputData.inl      | C++ inline file generated from the .cs file
