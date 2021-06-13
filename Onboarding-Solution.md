@@ -152,11 +152,9 @@ int main()
 }
 ```
 
-The next step is to code the solution. Now that we have the input reading and processing done the solution to the Onboarding problem is fairly trivial. We need to look at the input we've received every frame, compare the distances and return the name of the closest enemy. As we want the game loop code can look like the following:
-
+The next step is to code the solution. Now that we have the input reading and processing done the solution to the Onboarding problem is fairly trivial. We need to look at the input we've received every frame, compare the distances and return the name of the closest enemy. The game loop code can look like the following:
 
 ```c++
-
 if (frameData.m_Dist1 < frameData.m_Dist2)
 {
     std::cout << frameData.m_Enemy1 << std::endl;
@@ -165,14 +163,11 @@ else
 {
     std::cout << frameData.m_Enemy2 << std::endl;
 }
-
 ```
 
 With that done, the final solution could look like the following. Note that while only the main function has changed from the puzzle solution skeleton the whole solution is shown here:
 
-
 ```c++
-
 #if !defined(CODING_LOCALDEBUGGING)
 #pragma GCC optimize "O3,omit-frame-pointer,inline"
 #endif
