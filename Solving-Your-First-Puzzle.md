@@ -7,7 +7,7 @@
     * Fork this repo. This repo already contains sample solutions for two CodinGame puzzles to help you get familiar with the way to work with ***CGF***. If desired, making your repo private will keep the your solution code to yourself.
         * You should pull the submodules as well as this will allow you to easily use ImGui to visualize your algorithms and debug your Sharpmake script changes.
     * Not recommended, but another option is to simply grab a zip of this repo and extract it somewhere. This repo has been setup so that it can work without needing to get the Sharpmake submodule.
-        * You'll want to also download a copy the of [Dear ImGui](https://github.com/ocornut/imgui) repo at the appropriate commit to use Dear ImGui. Otherwise you'll have to comment out the line from the Sharpmake scripts that adds the dependency to CGFImGuiProject.
+        * You'll want to also download a copy the of [Dear ImGui](https://github.com/ocornut/imgui) repo at the appropriate commit and move it to the dependencies folder to use Dear ImGui. Otherwise you'll have to comment out the line from the Sharpmake scripts that adds the dependency to CGFImGuiProject.
 1. Run bootstrap.bat.
     * This will compile the tools needed by this framework and generate the codingame solution so that you can start working on puzzles.
 1. **Optional:** Setup Sharpmake.
