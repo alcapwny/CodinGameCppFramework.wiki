@@ -3,9 +3,9 @@
 ## Description
 This attribute is used to allow you to add custom code to a serialized type as well as optionally override the serialization code.
 
-It instructs the code generator to create a base class for the type and the skeleton of the extensible type. By default the base class will contain the members and the serialization code. The serialization code can be customized when the appropriate flags are specified.
+It instructs the code generator to create a base class for the type and the skeleton of the extensible type. The name of the base class will be the type's name appended by ***_Generated***. The extensible type will inherit from the base class. By default the base class will contain the members and the serialization code. The serialization code can be customized in the extensible type when the appropriate flags are specified.
 
-The skeleton of the extensible type will be created in the corresponding .user.inl file only if the .user.inl hasn't been modified by hand. If it has the options are either to remove the .user.inl file to have it recreated or to manually add the new type. See the example below or create the type in a new file to have the code generated for you.
+The skeleton of the extensible type will be created in the corresponding .user.inl file only if the .user.inl hasn't been modified by hand. If it has the options are either to remove the .user.inl file to have it recreated or to manually add the new type. See the example below for inspiration or create the type in a new file to have the code generated for you.
 
 ## Applies To
 Class, Struct
