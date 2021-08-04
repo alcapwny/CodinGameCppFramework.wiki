@@ -1,5 +1,3 @@
-**This page is out of date. Should be updated in the next few days.**
-
 # Attribute Reference
 
 List of C# attributes supported by the ***CGF*** code generator.
